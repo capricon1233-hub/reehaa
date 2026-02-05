@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Be My Valentine</title>
+  <style>
+    body {
+      background: radial-gradient(circle at top left, #ff9a9e, #fad0c4, #fbc2eb);
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+      text-align: center;
+      color: #fff;
+      overflow: hidden;
+      height: 100vh;
+      margin: 0;
+    }
+    h1 {
+      margin-top: 80px;
+      font-size: 3em;
+      text-shadow: 2px 2px #ff4d6d;
+    }
+    .buttons {
+      margin-top: 40px;
+    }
+    button {
+      padding: 15px 30px;
+      font-size: 1.2em;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      margin: 10px;
+      transition: 0.3s;
+    }
+    #yes {
+      background: #ff4d6d;
+      color: white;
+    }
+    #no {
+      background: #444;
+      color: white;
+      position: absolute;
+    }
+    #message {
+      margin-top: 40px;
+      font-size: 1.5em;
+      display: none;
+      max-width: 800px;
+      margin-left: auto;
+      margin-right: auto;
+      line-height: 1.6em;
+      animation: glowText 2s ease-in-out infinite alternate;
+    }
+    .heart {
+      position: fixed;
+      font-size: 2em;
+      animation: floatUp 6s linear forwards;
+      color: red;
+      opacity: 0.8;
+      pointer-events: none;
+    }
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(1); opacity: 1; }
+      100% { transform: translateY(-120vh) scale(1.5); opacity: 0; }
+    }
+    @keyframes glowText {
+      from { text-shadow: 0 0 10px #ff4d6d, 0 0 20px #ff4d6d; }
+      to { text-shadow: 0 0 20px #fff, 0 0 30px #ff4d6d; }
+    }
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+      100% { transform: scale(1); }
+    }
+    h2 {
+      animation: glowText 2s ease-in-out infinite alternate, pulse 2s infinite;
+    }
+  </style>
+</head>
+<body>
+  <div id="firstPage">
+    <h1>Will you be my Valentine?</h1>
+    <div class="buttons">
+      <button id="yes">Yes 💕</button>
+      <button id="no">No 💔</button>
+    </div>
+  </div>
+
+  <div id="secondPage" style="display:none;">
+    <div id="message"></div>
+  </div>
+
+  <audio id="bgm" loop>
+    <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_7a7a3b3f9d.mp3?filename=romantic-background-music-110624.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    const yesBtn = document.getElementById('yes');
+    const noBtn = document.getElementById('no');
+    const firstPage = document.getElementById('firstPage');
+    const secondPage = document.getElementById('secondPage');
+    const messageDiv = document.getElementById('message');
+    const bgm = document.getElementById('bgm');
+
+    // Make "No" button run away
+    noBtn.addEventListener('mouseover', () => {
+      const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+      const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+      noBtn.style.left = x + 'px';
+      noBtn.style.top = y + 'px';
+    });
+
+    // Function to spawn hearts continuously
+    function spawnHeart() {
+      const heart = document.createElement('div');
+      heart.className = 'heart';
+      heart.innerHTML = '❤️';
+      heart.style.left = Math.random() * window.innerWidth + 'px';
+      heart.style.top = window.innerHeight + 'px';
+      heart.style.fontSize = (Math.random() * 30 + 20) + 'px';
+      heart.style.animationDuration = (Math.random() * 4 + 4) + 's';
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 7000);
+    }
+
+    // When "Yes" is clicked
+    yesBtn.addEventListener('click', () => {
+      firstPage.style.display = 'none';
+      secondPage.style.display = 'block';
+
+      bgm.play();
+
+      const text = "I knew you’d say YES! You make my world brighter every single day. I know I’ve made you sad at times, and I’m truly sorry for that—but please never doubt my love for you. I love you more than words can express, now and always. I will love you to the moon and back, endlessly. Thank you for choosing me, for understanding me, and for standing by my side. Be my man forever and ever—my heart, my home, my everything.";
+      let i = 0;
+      messageDiv.style.display = 'block';
+      messageDiv.innerHTML = "";
+      const interval = setInterval(() => {
+        messageDiv.innerHTML += text.charAt(i);
+        i++;
+        if (i >= text.length) {
+          clearInterval(interval);
+          // Add glowing Valentine’s wish after message finishes
+          const valentineWish = document.createElement('h2');
+          valentineWish.textContent = "Happy Valentine’s Day My Love ❤️";
+          valentineWish.style.marginTop = "30px";
+          messageDiv.appendChild(valentineWish);
+        }
+      }, 100);
+
+      // Start continuous heart spawning
+      setInterval(spawnHeart, 300);
+    });
+  </script>
+</body>
+</html>
